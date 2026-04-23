@@ -1,0 +1,26 @@
+{
+  "name": "undraft",
+  "private": true,
+  "version": "0.0.1",
+  "description": "Undraft - Host and share AI-generated SPAs",
+  "scripts": {
+    "dev": "pnpm dev:overlay && (pnpm dev:api & pnpm dev:dashboard)",
+    "dev:api": "pnpm --filter @undraft/api dev",
+    "dev:dashboard": "pnpm --filter @undraft/dashboard dev",
+    "dev:overlay": "pnpm --filter @undraft/overlay build",
+    "build": "pnpm -r build",
+    "test": "pnpm -r test",
+    "typecheck": "pnpm -r exec tsc --noEmit",
+    "db:migrate": "pnpm --filter @undraft/api exec drizzle-kit push",
+    "db:generate": "pnpm --filter @undraft/api exec drizzle-kit generate",
+    "db:studio": "pnpm --filter @undraft/api exec drizzle-kit studio"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "devDependencies": {
+    "@types/node": "^25.2.2",
+    "typescript": "^5.9.3",
+    "vitest": "^4.0.18"
+  }
+}

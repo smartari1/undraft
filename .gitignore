@@ -1,0 +1,13 @@
+node_modules/
+dist/
+.env
+.env.*
+!.env.example
+*.log
+.DS_Store
+coverage/
+.turbo/
+*.tsbuildinfo
+.undraft-storage/
+.deploy/
+infra/.deploy-env

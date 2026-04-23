@@ -1,0 +1,31 @@
+{
+  "name": "undraft",
+  "version": "0.0.1",
+  "description": "Publish HTML and SPAs to shareable undraft.page URLs from your terminal.",
+  "type": "module",
+  "bin": {
+    "undraft": "bin/undraft.mjs"
+  },
+  "files": [
+    "bin",
+    "dist",
+    "README.md"
+  ],
+  "scripts": {
+    "build": "tsc",
+    "dev": "tsc --watch",
+    "test": "vitest run",
+    "prepublishOnly": "pnpm build"
+  },
+  "dependencies": {
+    "jszip": "^3.10.1"
+  },
+  "devDependencies": {
+    "@types/node": "^25.2.2",
+    "typescript": "^5.9.3",
+    "vitest": "^4.0.18"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

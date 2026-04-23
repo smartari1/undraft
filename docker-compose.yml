@@ -1,0 +1,41 @@
+# Self-hosting Undraft: Postgres + API + dashboard.
+# Copy .env.example to .env and fill in values before running `docker compose up`.
+
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: undraft
+      POSTGRES_USER: undraft
+      POSTGRES_PASSWORD: ${DATABASE_PASSWORD:-change-me}
+    ports:
+      - "5432:5432"
+    volumes:
+      - undraft-db:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U undraft"]
+      interval: 5s
+      timeout: 3s
+      retries: 5
+
+  api:
+    build: .
+    environment:
+      DATABASE_URL: postgres://undraft:${DATABASE_PASSWORD:-change-me}@db:5432/undraft
+      STORAGE_TYPE: local
+      STORAGE_PATH: /data/storage
+      GOOGLE_CLIENT_ID: ${GOOGLE_CLIENT_ID}
+      GOOGLE_CLIENT_SECRET: ${GOOGLE_CLIENT_SECRET}
+      REDIRECT_URI: ${REDIRECT_URI:-http://localhost:3001/api/auth/google/callback}
+      BASE_URL: ${BASE_URL:-http://localhost:3001}
+    ports:
+      - "3001:3001"
+    depends_on:
+      db:
+        condition: service_healthy
+    volumes:
+      - undraft-storage:/data/storage
+
+volumes:
+  undraft-db:
+  undraft-storage:
